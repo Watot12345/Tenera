@@ -2338,18 +2338,19 @@ $footer
           onSendReminder: (tenant) => _sendFriendlyReminder(tenant),
           onAddTenant: () => _openAddTenantDialog(),
           onShowReceipt: (tenant) {
-            final existingRec = _paymentRecords.firstWhere(
-              (r) => r.tenantName == tenant.name,
-              orElse: () => PaymentRecord(
-                id: 'pay_auto',
-                tenantName: tenant.name,
-                location: tenant.location,
-                amount: tenant.amount,
-                method: 'Cash',
-                dateFormatted: 'Oct 2026',
-              ),
-            );
-            _showReceiptDialog(existingRec);
+            final matchingReceipts = _paymentRecords
+                .where((r) => r.tenantName == tenant.name && !r.isVoided)
+                .toList();
+            if (matchingReceipts.isEmpty) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('No recorded payment receipt found for ${tenant.name} yet.'),
+                  backgroundColor: AppTheme.primaryDeep,
+                ),
+              );
+              return;
+            }
+            _showReceiptDialog(matchingReceipts.first);
           },
           onEditTenant: (updated) async {
             setState(() {

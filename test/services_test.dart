@@ -10,6 +10,7 @@ import 'package:tenera/services/firebase_service.dart';
 import 'package:tenera/services/landlord_profile_service.dart';
 import 'package:tenera/services/sync_service.dart';
 import 'package:tenera/services/update_service.dart';
+import 'helpers/test_db_seed.dart';
 
 void main() {
   setUp(() async {
@@ -22,6 +23,7 @@ void main() {
         version: 1,
         onCreate: (db, version) async {
           await DatabaseHelper.instance.createDbForTest(db);
+          await seedTestDatabase(db);
         },
       ),
     );

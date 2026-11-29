@@ -29,6 +29,7 @@ import 'package:intl/intl.dart';
 import 'package:tenera/theme/app_theme.dart';
 import 'package:tenera/widgets/ad_banner_widget.dart';
 import 'package:tenera/widgets/roof_ledger_logo.dart';
+import 'helpers/test_db_seed.dart';
 
 void main() {
   setUp(() async {
@@ -42,6 +43,7 @@ void main() {
         version: 1,
         onCreate: (db, version) async {
           await DatabaseHelper.instance.createDbForTest(db);
+          await seedTestDatabase(db);
         },
       ),
     );
