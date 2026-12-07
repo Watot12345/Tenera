@@ -137,6 +137,15 @@ All core architectural, design, and product specifications are organized in the 
 
 ---
 
+## 👨‍💻 Author
+
+Built by **[Joshua Sierra](https://joshuasierra.vercel.app)** (Joshua Arncel Sierra) — Full-Stack Software Engineer in Manila, Philippines.
+- **Portfolio**: [joshuasierra.vercel.app](https://joshuasierra.vercel.app)
+- **GitHub**: [@Watot12345](https://github.com/Watot12345)
+- **LinkedIn**: [Joshua Arncel Sierra](https://www.linkedin.com/in/joshua-arncel-sierra-8bb444275)
+
+---
+
 ## 📄 License
 
 This project is open source and available under the terms of the [MIT License](LICENSE).
